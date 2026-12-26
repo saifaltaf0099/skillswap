@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap — Learn together, grow together</title>
+<style>
+:root{--ink:#17211d;--muted:#68756f;--green:#176b50;--lime:#c8f169;--cream:#f7f8f2;--line:#e5e9e1;--white:#fff;--orange:#ffb36b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.brand{font-size:24px;font-weight:850;letter-spacing:-1.2px;color:var(--green);text-decoration:none}.brand span{color:var(--ink)}.navlinks{display:flex;gap:28px;align-items:center}.navlinks a{color:#53615a;text-decoration:none;font-size:14px;font-weight:650}.navlinks a:hover{color:var(--green)}.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:750;background:var(--green);color:white;transition:.2s}.btn:hover{transform:translateY(-2px);background:#10563f}.btn.light{background:var(--lime);color:#203126}.btn.outline{background:transparent;border:1px solid #cdd7cf;color:var(--ink)}.menu{display:none;background:none;border:0;font-size:25px}
+.hero{padding:76px max(5vw,24px) 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;background:linear-gradient(120deg,#f7f8f2 55%,#eaf3e8)}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e6f1e8;color:var(--green);font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:9px 13px;border-radius:30px}.dot{height:8px;width:8px;border-radius:50%;background:#54a77c}.hero h1{font-size:clamp(42px,5.5vw,70px);line-height:1.02;letter-spacing:-3.8px;margin:22px 0 18px;max-width:650px}.hero h1 em{font-style:normal;color:var(--green)}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:540px}.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.hero-note{font-size:12px;color:var(--muted);margin-top:18px}.hero-art{min-height:390px;position:relative;display:grid;place-items:center}.orbit{width:min(390px,90%);aspect-ratio:1;border-radius:50%;background:#dcebdc;position:relative;display:grid;place-items:center}.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #9cbea7;border-radius:50%;inset:35px}.orbit:after{inset:75px}.center-card{position:relative;z-index:1;background:#fff;border-radius:24px;padding:28px;width:220px;box-shadow:0 20px 60px #345b3b22;text-align:center}.center-card .symbol{font-size:44px}.center-card strong{display:block;font-size:20px;margin:8px 0}.center-card small{color:var(--muted)}.float{position:absolute;z-index:2;background:white;border:1px solid var(--line);padding:12px 15px;border-radius:15px;box-shadow:0 12px 30px #17211d12;font-size:13px;font-weight:750}.float.one{top:30px;left:0}.float.two{right:-8px;top:115px}.float.three{bottom:34px;left:5px}.float.four{bottom:12px;right:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:25px max(5vw,24px);background:#fff;border-block:1px solid var(--line)}.stat{text-align:center}.stat strong{font-size:25px;color:var(--green);display:block}.stat span{font-size:12px;color:var(--muted);font-weight:650}
+.section{padding:76px max(5vw,24px)}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:28px}.kicker{color:var(--green);font-size:12px;font-weight:850;letter-spacing:1.4px;text-transform:uppercase}.section h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.8px;margin:9px 0}.section-head p{color:var(--muted);max-width:460px;line-height:1.6;margin:0}
+.searchbar{display:flex;gap:12px;margin:24px 0 18px}.searchbox{flex:1;position:relative}.searchbox span{position:absolute;left:17px;top:13px;color:#829087}.searchbox input{width:100%;padding:14px 16px 14px 44px;border:1px solid var(--line);border-radius:13px;background:white;outline:none}.searchbox input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b5018}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}.chip{border:1px solid var(--line);background:#fff;color:#59665f;padding:9px 14px;border-radius:30px;font-size:12px;font-weight:750}.chip.active,.chip:hover{background:var(--green);border-color:var(--green);color:white}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.skill-card{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;transition:.2s;display:flex;flex-direction:column;min-height:260px}.skill-card:hover{transform:translateY(-4px);box-shadow:0 16px 35px #17211d0d}.card-top{display:flex;justify-content:space-between;align-items:center}.avatar{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:850;font-size:16px;color:#244c3a;background:#e4f1e7}.tag{font-size:11px;font-weight:800;background:#f0f4ed;color:#53645a;padding:7px 10px;border-radius:20px}.skill-card h3{margin:17px 0 5px;font-size:19px}.person{font-size:12px;color:var(--muted)}.skill-card p{color:#69766f;font-size:13px;line-height:1.55;flex:1}.card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eef0eb;padding-top:14px}.rating{font-size:12px;color:#a56b25;font-weight:800}.swap-btn{border:0;background:#eaf3e8;color:var(--green);font-size:12px;font-weight:850;padding:9px 13px;border-radius:20px}.swap-btn:hover{background:var(--lime)}.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);background:white;border-radius:18px}
+.how{background:#edf3eb}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}.step{background:#fff;border:1px solid #e0e9df;border-radius:18px;padding:25px}.step-num{font-size:12px;color:var(--green);font-weight:900;letter-spacing:1px}.step-icon{font-size:29px;margin:20px 0 12px}.step h3{margin:0 0 8px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.cta{margin:70px max(5vw,24px);background:var(--green);color:white;border-radius:26px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;margin:0 0 10px}.cta p{color:#d2e4d8;margin:0}.cta .btn{white-space:nowrap}
+footer{padding:30px max(5vw,24px);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);background:#fff}footer strong{color:var(--green)}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#101b16a8;z-index:30;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:22px;padding:28px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 25px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.modal-head h2{margin:0;font-size:25px}.close{border:0;background:#f0f3ee;border-radius:50%;width:34px;height:34px;font-size:20px}.modal>p{color:var(--muted);font-size:13px;line-height:1.5}.field{margin:14px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;outline:none;background:white}.field textarea{min-height:85px;resize:vertical}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#e8f4e9;color:#176b50;font-size:13px}.notice.show{display:block}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:330px}.cards{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:10px}.navlinks{gap:15px}}
+@media(max-width:600px){.nav{height:66px}.menu{display:block}.navlinks{display:none;position:absolute;top:65px;left:0;right:0;background:#fff;padding:20px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.navlinks .btn{width:100%}.hero h1{letter-spacing:-2.5px}.hero-art{min-height:290px}.orbit{width:280px}.float{font-size:11px;padding:9px}.float.two{right:-5px}.stats{gap:8px;padding-block:20px}.stat strong{font-size:21px}.stat span{font-size:10px}.section{padding-block:55px}.cards,.steps{grid-template-columns:1fr}.searchbar{flex-direction:column}.cta{margin-block:45px;padding:30px;display:block}.cta .btn{margin-top:20px}.field-row{grid-template-columns:1fr}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#">skill<span>swap.</span></a>
+  <button class="menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+  <nav class="navlinks" id="navlinks">
+    <a href="#explore">Explore skills</a><a href="#how">How it works</a><a href="#about">About</a>
+    <button class="btn" onclick="openModal('offer')">Offer a skill</button>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <span class="eyebrow"><i class="dot"></i> A community that learns together</span>
+    <h1>Your skills are<br>someone's <em>next big thing.</em></h1>
+    <p>Share what you know. Learn what you love. SkillSwap connects people who exchange knowledge, experience, and practical skills — no money needed, just curiosity.</p>
+    <div class="hero-actions"><a class="btn" href="#explore" style="text-decoration:none">Explore skills&nbsp; →</a><button class="btn light" onclick="openModal('offer')">＋ Share your skill</button></div>
+    <div class="hero-note">✦ Learn something new. Teach something useful. Build connections.</div>
+  </div>
+  <div class="hero-art" aria-label="Illustration representing people exchanging skills">
+    <div class="orbit"><div class="center-card"><div class="symbol">🔄</div><strong>SkillSwap</strong><small>Give a little. Gain a lot.</small></div></div>
+    <div class="float one">🎨 Creative skills</div><div class="float two">💻 Tech & coding</div><div class="float three">🗣️ Languages</div><div class="float four">📈 Career growth</div>
+  </div>
+</section>
+<section class="stats">
+  <div class="stat"><strong>100% free</strong><span>Knowledge has no price tag</span></div>
+  <div class="stat"><strong>Learn by doing</strong><span>Real people, practical skills</span></div>
+  <div class="stat"><strong>Give & gain</strong><span>Everyone has something to teach</span></div>
+</section>
+<section class="section" id="explore">
+  <div class="section-head"><div><span class="kicker">Find your next skill</span><h2>Explore the community</h2></div><p>Browse skills shared by learners like you. Find a person whose knowledge matches what you want to learn.</p></div>
+  <div class="searchbar"><div class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search skills, people or topics..."></div><button class="btn" onclick="openModal('offer')">＋ Add your skill</button></div>
+  <div class="filters" id="filters">
+    <button class="chip active" data-filter="All">All skills</button><button class="chip" data-filter="Technology">Technology</button><button class="chip" data-filter="Creative">Creative</button><button class="chip" data-filter="Language">Language</button><button class="chip" data-filter="Business">Business</button><button class="chip" data-filter="Lifestyle">Lifestyle</button>
+  </div>
+  <div class="cards" id="skillCards"></div>
+</section>
+<section class="section how" id="how">
+  <div class="section-head"><div><span class="kicker">Simple as 1, 2, 3</span><h2>How SkillSwap works</h2></div><p>A better way to learn: exchange your time and knowledge with someone who has something new to teach you.</p></div>
+  <div class="steps">
+    <article class="step"><div class="step-num">01 / CREATE</div><div class="step-icon">🙋</div><h3>Share your skill</h3><p>Add a skill you can teach, explain what you offer, and tell the community what you would like to learn.</p></article>
+    <article class="step"><div class="step-num">02 / CONNECT</div><div class="step-icon">🤝</div><h3>Find your match</h3><p>Explore the skill listings and contact someone whose experience fits your learning goals.</p></article>
+    <article class="step"><div class="step-num">03 / EXCHANGE</div><div class="step-icon">🌱</div><h3>Learn and grow</h3><p>Agree on a time, exchange knowledge, practise together, and build a helpful learning connection.</p></article>
+  </div>
+</section>
+<section class="cta" id="about"><div><h2>Everyone knows something.<br>Everyone can learn something.</h2><p>Join the skill-sharing community and start your first exchange.</p></div><button class="btn light" onclick="openModal('offer')">Get started&nbsp; →</button></section>
+</main>
+<footer><div><strong>skill.swap.</strong> &nbsp; Learn together, grow together.</div><div>SkillSwap demo website · Built for a learning community</div></footer>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><h2 id="modalTitle">Offer a skill</h2><button class="close" onclick="closeModal()" aria-label="Close">×</button></div>
+    <p id="modalIntro">Tell the community what you can teach. Your listing will appear in Explore the community.</p>
+    <form id="skillForm">
+      <div class="field"><label for="personName">Your name</label><input id="personName" required placeholder="e.g. Ayesha Khan"></div>
+      <div class="field"><label for="skillName">Skill you can teach</label><input id="skillName" required placeholder="e.g. Graphic design"></div>
+      <div class="field-row"><div class="field"><label for="category">Category</label><select id="category"><option>Technology</option><option>Creative</option><option>Language</option><option>Business</option><option>Lifestyle</option></select></div><div class="field"><label for="learnSkill">You want to learn</label><input id="learnSkill" placeholder="e.g. Excel"></div></div>
+      <div class="field"><label for="description">Short description</label><textarea id="description" placeholder="What can you help someone learn?" required></textarea></div>
+      <button class="btn" type="submit" style="width:100%">Publish skill listing</button>
+      <div class="notice" id="formNotice">Your skill listing has been added!</div>
+    </form>
+  </div>
+</div>
+<script>
+const starterSkills=[
+ {name:"Web Development",person:"Ali Raza",initials:"AR",category:"Technology",learn:"UI/UX Design",desc:"Learn the basics of HTML, CSS and JavaScript by building a real website.",rating:"Beginner friendly"},
+ {name:"Graphic Design",person:"Sara Ahmed",initials:"SA",category:"Creative",learn:"Photography",desc:"Explore Canva, visual layouts, colour combinations and design fundamentals.",rating:"Project based"},
+ {name:"English Conversation",person:"Hamza Noor",initials:"HN",category:"Language",learn:"Python",desc:"Practise everyday English, improve confidence and build your vocabulary.",rating:"All levels"},
+ {name:"Digital Marketing",person:"Mina Tariq",initials:"MT",category:"Business",learn:"Video Editing",desc:"Understand social media strategy, content planning and online promotion.",rating:"Practical tips"},
+ {name:"Excel & Spreadsheets",person:"Usman Ali",initials:"UA",category:"Technology",learn:"Public Speaking",desc:"Learn formulas, useful functions, tables and simple data organisation.",rating:"Beginner friendly"},
+ {name:"Photography",person:"Noor Fatima",initials:"NF",category:"Creative",learn:"English",desc:"Improve composition, lighting and storytelling using the camera you have.",rating:"Creative practice"}
+];
+let skills=JSON.parse(localStorage.getItem("skillswapSkills")||"null")||starterSkills;
+let activeFilter="All";
+const cards=document.getElementById("skillCards");
+function renderSkills(){
+ const q=document.getElementById("searchInput").value.toLowerCase().trim();
+ const list=skills.filter(s=>(activeFilter==="All"||s.category===activeFilter)&&[s.name,s.person,s.category,s.desc,s.learn].join(" ").toLowerCase().includes(q));
+ cards.innerHTML="";
+ if(!list.length){cards.innerHTML='<div class="empty">No skills found. Try another search or add a new skill.</div>';return}
+ list.forEach((s,i)=>{
+  const card=document.createElement("article");card.className="skill-card";
+  const avatar=document.createElement("div");avatar.className="avatar";avatar.textContent=s.initials||s.person.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
+  const top=document.createElement("div");top.className="card-top";top.append(avatar);
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=s.category;top.append(tag);
+  const h=document.createElement("h3");h.textContent=s.name;
+  const person=document.createElement("div");person.className="person";person.textContent="Taught by "+s.person;
+  const p=document.createElement("p");p.textContent=s.desc;
+  const bottom=document.createElement("div");bottom.className="card-bottom";
+  const rating=document.createElement("span");rating.className="rating";rating.textContent="✦ "+(s.rating||"Skill exchange");
+  const btn=document.createElement("button");btn.className="swap-btn";btn.textContent="Request swap →";btn.onclick=()=>requestSwap(s.name,s.person);
+  bottom.append(rating,btn);card.append(top,h,person,p,bottom);cards.append(card);
+ });
+}
+function requestSwap(skill,person){alert("Swap request started for "+skill+" with "+person+".\\n\\nThis demo does not send messages yet. Contact and booking features can be connected in a backend version.");}
+document.getElementById("searchInput").addEventListener("input",renderSkills);
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));renderSkills();});
+function openModal(){document.getElementById("modalBackdrop").classList.add("show");document.getElementById("formNotice").classList.remove("show");}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("show");}
+document.getElementById("skillForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const person=document.getElementById("personName").value.trim(),name=document.getElementById("skillName").value.trim(),category=document.getElementById("category").value,learn=document.getElementById("learnSkill").value.trim(),desc=document.getElementById("description").value.trim();
+ skills.unshift({name,person,initials:person.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase(),category,learn,desc,rating:"New listing"});
+ localStorage.setItem("skillswapSkills",JSON.stringify(skills));activeFilter="All";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));document.getElementById("searchInput").value="";renderSkills();
+ document.getElementById("formNotice").classList.add("show");e.target.reset();
+ setTimeout(()=>{closeModal();document.getElementById("explore").scrollIntoView({behavior:"smooth"});},1000);
+});
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
+document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
+renderSkills();
+</script>
+</body>
+</html>
